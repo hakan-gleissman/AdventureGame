@@ -15,6 +15,7 @@ public class Game {
     public static final String SOUTH = "south";
     public static final String START = "start";
     private Scanner scanner = new Scanner(System.in);
+    public static final String WRONG_WAY = "You can´t go that way";
 
     private String currentLocation = START;
     private Player player;
@@ -26,6 +27,7 @@ public class Game {
         player = new Player(5, 20, "Player", 2);
         goblin = new Goblin(5, 15, "Goblin", 1);
 
+        menu();
         townCentre();
 
         while (running && player.isAlive()) {
@@ -34,6 +36,19 @@ public class Game {
         }
 
         System.out.println("Thank you for playing!");
+    }
+
+    private void menu() {
+        System.out.println("In this adventure game, your goal is to defeat a goblin, " +
+                "which will make you find a key.");
+        System.out.println("With the key, you can unlock a door and complete the game.");
+        System.out.println();
+        System.out.println("Possible commands are: go north, go south, go west, " +
+                "go east, go to town, fight, and quit.");
+        System.out.println();
+        System.out.println("From the town, you can only go in one of the four " +
+                "directions. From any direction, you can only return to the town.");
+        System.out.println();
     }
 
     private void processInput(String userInput) {
@@ -85,7 +100,7 @@ public class Game {
             System.out.println("You stand in the middle of a busy town square. What do you want to do?");
             currentLocation = TOWN_CENTER;
         } else {
-            System.out.println("Wrong way.");
+            System.out.println(WRONG_WAY);
         }
     }
 
@@ -102,7 +117,7 @@ public class Game {
             System.out.println(message);
             currentLocation = location;
         } else {
-            System.out.println("Wrong way.");
+            System.out.println(WRONG_WAY);
         }
     }
 
